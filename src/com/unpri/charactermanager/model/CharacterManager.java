@@ -7,38 +7,65 @@ public class CharacterManager {
 
     private ArrayList<Character> characters;
 
+    private static final int MAX_CHARACTERS = 20;
+
     public CharacterManager() {
         characters = new ArrayList<>();
     }
 
-    // Menambahkan karakter
-    public boolean addCharacter(Character character) {
+    // MEMERIKSA NAMA DUPLIKAT
+    public boolean isNameTaken(String name) {
+
+        if (name == null) {
+            return false;
+        }
 
         for (Character c : characters) {
-            if (c.getName().equalsIgnoreCase(character.getName())) {
-                System.out.println(
-                    "Nama " + character.getName() +
-                    " sudah digunakan!"
-                );
-                return false;
+            if (c.getName().equalsIgnoreCase(name.trim())) {
+                return true;
             }
+        }
+
+        return false;
+    }
+
+    // MENAMBAHKAN KARAKTER
+    public boolean addCharacter(Character character) {
+
+        if (character == null) {
+            throw new IllegalArgumentException(
+                    "Karakter tidak boleh null!"
+            );
+        }
+
+        if (characters.size() >= MAX_CHARACTERS) {
+            throw new IllegalArgumentException(
+                    "Jumlah karakter maksimal 20!"
+            );
+        }
+
+        if (isNameTaken(character.getName())) {
+            throw new IllegalArgumentException(
+                    "Nama " + character.getName()
+                    + " sudah digunakan!"
+            );
         }
 
         characters.add(character);
 
         System.out.println(
-            character.getName() + " berhasil ditambahkan."
+                character.getName() + " berhasil ditambahkan."
         );
 
         return true;
     }
 
-    // Menghitung total karakter
+    // TOTAL KARAKTER
     public int getTotalCharacters() {
         return characters.size();
     }
 
-    // Menghitung rata-rata level
+    // RATA-RATA LEVEL
     public double getAverageLevel() {
 
         if (characters.isEmpty()) {
@@ -54,7 +81,7 @@ public class CharacterManager {
         return (double) total / characters.size();
     }
 
-    // Mencari berdasarkan tipe
+    // MENCARI BERDASARKAN ROLE
     public ArrayList<Character> findByType(CharacterType type) {
 
         ArrayList<Character> result = new ArrayList<>();
@@ -68,7 +95,7 @@ public class CharacterManager {
         return result;
     }
 
-    // Mencari karakter terkuat
+    // MENCARI KARAKTER TERKUAT
     public Character findStrongest() {
 
         if (characters.isEmpty()) {
@@ -86,7 +113,7 @@ public class CharacterManager {
         return strongest;
     }
 
-    // Mengembalikan salinan daftar karakter
+    // MENGAMBIL SEMUA KARAKTER
     public ArrayList<Character> getAllCharacters() {
         return new ArrayList<>(characters);
     }

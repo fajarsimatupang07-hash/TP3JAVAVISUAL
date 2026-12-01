@@ -1,77 +1,128 @@
-# Character Manager
+# Character Manager – Sprint #6
 
 ## Deskripsi Project
-Character Manager merupakan aplikasi sederhana berbasis Java Swing yang digunakan untuk mengelola dan menampilkan data karakter game. Aplikasi ini menerapkan konsep Object-Oriented Programming (OOP), Model-View-Controller (MVC), serta penggunaan komponen GUI menggunakan Java Swing.
+
+Character Manager merupakan aplikasi berbasis Java Swing untuk mengelola data karakter game. Pada Sprint #6, aplikasi dikembangkan dengan menambahkan fitur form input karakter, validasi data, serta penerapan validasi pada lapisan View dan Model.
 
 ## Fitur Aplikasi
-- Menampilkan daftar karakter game.
-- Menampilkan nama, role, level, dan HP karakter.
-- Menampilkan warna berbeda berdasarkan role karakter.
-- Memberikan tampilan khusus untuk karakter dengan level 5 atau lebih.
-- Menampilkan tooltip berisi informasi karakter.
+
+- Menampilkan daftar karakter.
+- Menambahkan karakter melalui form input.
+- Memilih role menggunakan JComboBox.
+- Mengatur level menggunakan JSpinner (1–99).
+- Memvalidasi nama karakter.
+- Mencegah nama karakter duplikat.
+- Membatasi level Mage maksimal 60.
+- Membatasi jumlah karakter maksimal 20.
+- Menampilkan pesan kesalahan secara langsung pada form.
+- Memperbarui daftar karakter secara otomatis.
 - Menampilkan total karakter dan rata-rata level.
 
 ## Struktur Package
-- `model` : Menyimpan data dan pengelolaan karakter.
-- `view` : Menampilkan antarmuka aplikasi menggunakan Java Swing.
-- `AppTheme.java` : Mengatur warna, font, border, dan tema aplikasi.
-- `Main.java` : Menjalankan aplikasi dan menyiapkan data karakter.
+
+**Package Model**
+- Character.java
+- CharacterManager.java
+- CharacterType.java
+
+**Package View**
+- AppTheme.java
+- CharacterFormPanel.java
+- MainWindow.java
+
+**Main.java**
+- Menyiapkan data awal dan menjalankan aplikasi.
 
 ---
 
-# TP10 – Character Manager Sprint #4
+# TP14 – Character Manager Sprint #6
 
-## A. Implementasi Tema
+## A. Form Input dan Validasi
 
-Pada Sprint #4, aplikasi Character Manager mengalami pembaruan tampilan menggunakan class `AppTheme.java`.
+Pada Sprint #6, aplikasi Character Manager mendapatkan fitur form input untuk menambahkan karakter baru.
 
-Class AppTheme digunakan untuk mengatur seluruh warna, font, dan border agar tampilan aplikasi lebih konsisten dan mudah dikelola.
+Komponen yang digunakan:
+1. JTextField untuk memasukkan nama karakter.
+2. JComboBox<CharacterType> untuk memilih role karakter.
+3. JSpinner untuk menentukan level karakter dari 1 sampai 99.
 
-Warna karakter dibedakan berdasarkan role:
-- Warrior: Merah.
-- Mage: Biru.
-- Archer: Hijau.
-- Assassin: Ungu.
+Validasi nama dilakukan secara berurutan, yaitu kelengkapan, panjang nama, format nama, dan keunikan nama. Input dibersihkan menggunakan trim() sebelum diproses. Nilai spinner dibaca setelah commitEdit() agar nilai yang sedang diketik diterapkan terlebih dahulu.
 
-Karakter yang memiliki level 5 atau lebih akan ditampilkan menggunakan teks berwarna emas dan tebal.
+Jika terjadi kesalahan, aplikasi menampilkan pesan secara langsung pada form, memberikan border merah pada field yang bermasalah, dan mengembalikan fokus ke komponen tersebut.
 
-## B. Perluasan dan Mini-Challenge
+## B. Mini-Challenge dan Aturan Tambahan
 
-Pada bagian ini dilakukan penambahan dan pengembangan fitur aplikasi.
+### 1. Aturan Mage
 
-Fitur yang ditambahkan:
-1. Karakter dengan level 5 atau lebih mendapatkan teks berwarna emas dan tebal.
-2. Penambahan minimal 6 karakter dengan variasi level dan role.
-3. Tooltip yang menampilkan informasi tambahan karakter ketika kursor diarahkan ke nama karakter.
-4. Border kartu karakter mengikuti warna role masing-masing.
+Karakter dengan role MAGE tidak diperbolehkan memiliki level lebih dari 60. Aturan ini ditempatkan pada Model melalui constructor dan setter agar tetap berlaku meskipun data dibuat tanpa melalui form.
 
-### Screenshot Sebelum (v0.3)
+### 2. Aturan Nama
 
-Tambahkan screenshot tampilan aplikasi sebelum pembaruan Sprint #4 di bawah ini.
+Nama karakter tidak boleh menggunakan spasi ganda. Aturan ini diperiksa pada View agar pengguna langsung mendapatkan informasi ketika format nama tidak sesuai.
 
-[image-6.png]
+### 3. Batas Jumlah Karakter
 
-### Screenshot Sesudah (v0.4)
+Jumlah karakter maksimal adalah 20. Aturan ini ditempatkan pada CharacterManager sebagai bagian dari pengelolaan data.
 
-Tambahkan screenshot tampilan aplikasi setelah pembaruan Sprint #4 di bawah ini.
+## C. Screenshot Pengujian
 
-[image-7.png]
+### 1. Error Nama Kosong
 
-## C. Alasan Penggunaan AppTheme
+Masukkan nama kosong kemudian tekan tombol Tambah Karakter.
 
-Warna disimpan di dalam `AppTheme` karena warna merupakan bagian dari tampilan antarmuka aplikasi, bukan bagian dari data karakter. Dengan memisahkan warna ke AppTheme, pengaturan tampilan menjadi lebih terstruktur dan mudah diperbarui. Jika ingin mengganti warna karakter, kita cukup mengubah pengaturan pada AppTheme tanpa harus mengubah class Character. Hal ini juga membantu menjaga penerapan konsep MVC agar bagian Model dan View memiliki tanggung jawab masing-masing.
+[![alt text](<Screenshot 2026-12-01 154553.png>)]
 
-## D. Dua Properti Tambahan
+### 2. Error Nama Duplikat
 
-### 1. Tooltip
+Masukkan nama karakter yang sudah tersedia dalam daftar.
 
-Tooltip digunakan untuk menampilkan informasi tambahan mengenai karakter ketika pengguna mengarahkan kursor ke nama karakter. Informasi yang ditampilkan meliputi nama, role, deskripsi role, dan HP. Properti ini membantu pengguna memahami informasi karakter tanpa membuat tampilan utama terlalu penuh.
+![alt text](<Screenshot 2026-12-01 154647.png>)
 
-### 2. Border Berdasarkan Role
+### 3. Berhasil Menambahkan Karakter
 
-Border digunakan untuk memberikan pembeda visual pada setiap kartu karakter berdasarkan role. Warrior memiliki border merah, Mage biru, Archer hijau, dan Assassin ungu. Dengan adanya border tersebut, pengguna dapat lebih mudah mengenali jenis karakter melalui tampilannya.
+Masukkan nama karakter baru, pilih role, dan tentukan level yang valid.
 
-## E. Analisis MVC
+![alt text](<Screenshot 2026-12-01 154647-1.png>)
 
-Analisis mengenai JavaBeans, getter dan setter, pengaturan komponen Swing, logical font, serta penerapan MVC pada aplikasi Character Manager Sprint #4 dapat dibaca melalui Google Docs berikut:Link Google Docs TP10 Analisis Properti & MVC](https://docs.google.com/document/d/1jwWFHzncyJW6FZEWK7SYih6M9EN95PCkry7SBxZ7ZcI/edit?usp=sharing
+## D. Tabel Pengujian
 
+| No. | Input | Hasil yang Diharapkan | Hasil Nyata | Lapisan |
+|---|---|---|---|---|
+| 1 | Nama kosong | Ditolak | Isi setelah pengujian | View |
+| 2 | Nama satu huruf | Ditolak | Isi setelah pengujian | View |
+| 3 | Nama berupa angka | Ditolak | Isi setelah pengujian | View |
+| 4 | Nama duplikat | Ditolak | Isi setelah pengujian | View |
+| 5 | Mage level 70 | Ditolak | Isi setelah pengujian | Model |
+| 6 | Warrior level 99 | Diterima | Isi setelah pengujian | Model |
+| 7 | Nama dengan spasi ganda | Ditolak | Isi setelah pengujian | View |
+| 8 | Menambahkan karakter ke-21 | Ditolak | Isi setelah pengujian | Model |
+
+**Catatan Pengujian:**
+
+Hasil nyata diisi berdasarkan pengujian langsung pada aplikasi. Jika hasil berbeda dari yang diharapkan, lakukan pemeriksaan kembali pada kode validasi dan dokumentasikan tindakan perbaikannya.
+
+## E. Kompromi Sementara
+
+Pada Sprint #6, aplikasi masih menggunakan ActionListener sederhana untuk menangani proses penambahan karakter. Ketika tombol ditekan, form melakukan validasi dan memanggil CharacterManager secara langsung. Pendekatan ini dipilih karena alur aplikasi masih sederhana dan mudah dipahami. Pada pengembangan berikutnya, proses tersebut dapat dipindahkan ke Controller agar tanggung jawab View, Model, dan Controller menjadi lebih terpisah.
+
+## F. Analisis MVC
+
+Analisis mengenai pemilihan komponen input, validasi format dan makna, validasi dua lapis, penanganan exception, serta penerapan MVC dapat dibaca melalui Google Docs berikut.
+
+**Link Google Docs:**
+
+https://docs.google.com/document/d/11HGHJwQti_jYGIr4xuTsfsoSqHzXrm702cHNH1I47JM/edit?usp=sharing
+
+---
+
+## Kesimpulan
+
+Melalui Sprint #6, aplikasi Character Manager mengalami pengembangan pada fitur input dan validasi. Penggunaan JTextField, JComboBox, dan JSpinner membantu pengguna memasukkan data dengan lebih terstruktur. Validasi pada View memberikan umpan balik langsung, sedangkan validasi Model menjaga agar aturan aplikasi tetap berlaku meskipun data berasal dari luar form.
+
+Dengan pengembangan ini, aplikasi menjadi lebih aman terhadap input yang tidak sesuai dan memiliki struktur kode yang lebih terorganisasi.
+
+**Versi:** 0.6  
+**Sprint:** #6  
+**Tugas:** TP14  
+**Bahasa Pemrograman:** Java  
+**Framework GUI:** Java Swing

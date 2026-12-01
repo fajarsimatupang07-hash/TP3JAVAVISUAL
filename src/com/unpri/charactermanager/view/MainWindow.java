@@ -2,35 +2,32 @@
 package com.unpri.charactermanager.view;
 
 import com.unpri.charactermanager.model.Character;
+import com.unpri.charactermanager.model.CharacterManager;
 
-import javax.swing.JFrame;
-import javax.swing.JPanel;
-import javax.swing.JLabel;
-import javax.swing.JScrollPane;
-import javax.swing.BoxLayout;
-import javax.swing.BorderFactory;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.util.ArrayList;
+import javax.swing.*;
+import java.awt.*;
 
 public class MainWindow extends JFrame {
 
     private JPanel mainPanel;
-    private ArrayList<Character> characterList;
     private JLabel statsLabel;
 
-    public MainWindow(ArrayList<Character> characterList) {
+    private CharacterManager manager;
 
-        super("Character Manager v0.4");
+    public MainWindow(CharacterManager manager) {
 
-        this.characterList = characterList;
+        super("Character Manager v0.6");
+
+        this.manager = manager;
 
         initComponents();
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setMinimumSize(new Dimension(560, 380));
+
+        setMinimumSize(new Dimension(650, 500));
+
         pack();
+
         setLocationRelativeTo(null);
     }
 
@@ -38,28 +35,46 @@ public class MainWindow extends JFrame {
 
         setLayout(new BorderLayout(10, 10));
 
-        // PANEL UTAMA
         JPanel container = new JPanel(new BorderLayout(10, 10));
+
         container.setBackground(AppTheme.BG_MAIN);
+
         container.setBorder(
                 BorderFactory.createEmptyBorder(15, 15, 15, 15)
         );
 
         // HEADER
         JLabel titleLabel = new JLabel(
-                "CHARACTER MANAGER",
+                "CHARACTER MANAGER v0.6",
                 JLabel.CENTER
         );
 
         titleLabel.setFont(AppTheme.FONT_TITLE);
+
         titleLabel.setForeground(AppTheme.TEXT_MAIN);
-        titleLabel.setOpaque(true);
+
         titleLabel.setBackground(AppTheme.BG_STATUS);
+
+        titleLabel.setOpaque(true);
+
         titleLabel.setBorder(AppTheme.PANEL_BORDER);
 
         container.add(titleLabel, BorderLayout.NORTH);
 
-        // PANEL DAFTAR KARAKTER
+        // FORM INPUT
+        CharacterFormPanel formPanel = new CharacterFormPanel(
+                manager,
+                this::refreshList
+        );
+
+        // PANEL TENGAH
+        JPanel centerPanel = new JPanel(new BorderLayout(10, 10));
+
+        centerPanel.setBackground(AppTheme.BG_MAIN);
+
+        centerPanel.add(formPanel, BorderLayout.NORTH);
+
+        // DAFTAR KARAKTER
         mainPanel = new JPanel();
 
         mainPanel.setLayout(
@@ -68,42 +83,81 @@ public class MainWindow extends JFrame {
 
         mainPanel.setBackground(AppTheme.BG_MAIN);
 
-        double totalLevel = 0;
+        JScrollPane scrollPane = new JScrollPane(mainPanel);
 
-        for (Character c : characterList) {
+        scrollPane.setPreferredSize(new Dimension(600, 260));
+
+        scrollPane.setBorder(AppTheme.PANEL_BORDER);
+
+        scrollPane.getViewport().setBackground(AppTheme.BG_MAIN);
+
+        centerPanel.add(scrollPane, BorderLayout.CENTER);
+
+        container.add(centerPanel, BorderLayout.CENTER);
+
+        // FOOTER
+        statsLabel = new JLabel("", JLabel.CENTER);
+
+        statsLabel.setFont(AppTheme.FONT_BODY);
+
+        statsLabel.setForeground(AppTheme.TEXT_MAIN);
+
+        statsLabel.setBackground(AppTheme.BG_STATUS);
+
+        statsLabel.setOpaque(true);
+
+        statsLabel.setBorder(AppTheme.PANEL_BORDER);
+
+        container.add(statsLabel, BorderLayout.SOUTH);
+
+        add(container, BorderLayout.CENTER);
+
+        getContentPane().setBackground(AppTheme.BG_MAIN);
+
+        refreshList();
+    }
+
+    // MEMPERBARUI DAFTAR KARAKTER
+    public void refreshList() {
+
+        mainPanel.removeAll();
+
+        for (Character c : manager.getAllCharacters()) {
 
             JPanel card = new JPanel(new BorderLayout());
 
             card.setBackground(AppTheme.BG_CARD);
-            card.setBorder(AppTheme.borderFor(c.getType()));
-            card.setOpaque(true);
 
-            // INFORMASI KARAKTER
-            String info = String.format(
-                    "%s | Role: %s | Level: %d | HP: %d",
-                    c.getName(),
-                    c.getType(),
-                    c.getLevel(),
-                    c.getHitPoints()
+            card.setBorder(
+                    AppTheme.borderFor(c.getType())
             );
 
-            JLabel charLabel = new JLabel(info);
+            card.setOpaque(true);
+
+            JLabel charLabel = new JLabel(
+                    String.format(
+                            "%s | Role: %s | Level: %d | HP: %d",
+                            c.getName(),
+                            c.getType(),
+                            c.getLevel(),
+                            c.getHitPoints()
+                    )
+            );
+
+            charLabel.setFont(AppTheme.FONT_BODY);
 
             charLabel.setForeground(
                     AppTheme.colorFor(c.getType())
             );
 
-            charLabel.setFont(AppTheme.FONT_BODY);
-
-            // MINI CHALLENGE LEVEL >= 5
+            // LEVEL EMAS
             if (c.getLevel() >= 5) {
 
                 charLabel.setForeground(AppTheme.GOLD);
-                charLabel.setFont(AppTheme.FONT_GOLD);
 
+                charLabel.setFont(AppTheme.FONT_GOLD);
             }
 
-            // PROPERTI TAMBAHAN 1: TOOLTIP
             charLabel.setToolTipText(
                     "Nama: " + c.getName()
                     + " | Role: " + c.getType()
@@ -114,44 +168,19 @@ public class MainWindow extends JFrame {
             card.add(charLabel, BorderLayout.CENTER);
 
             mainPanel.add(card);
-
-            totalLevel += c.getLevel();
         }
 
-        // SCROLL PANE
-        JScrollPane scrollPane = new JScrollPane(mainPanel);
-
-        scrollPane.setBackground(AppTheme.BG_MAIN);
-        scrollPane.getViewport().setBackground(AppTheme.BG_MAIN);
-        scrollPane.setBorder(AppTheme.PANEL_BORDER);
-        scrollPane.setPreferredSize(new Dimension(520, 280));
-
-        container.add(scrollPane, BorderLayout.CENTER);
-
-        // FOOTER STATISTIK
-        double avgLevel = characterList.isEmpty()
-                ? 0.0
-                : totalLevel / characterList.size();
-
-        statsLabel = new JLabel(
+        // UPDATE STATISTIK
+        statsLabel.setText(
                 String.format(
-                        "Total Karakter: %d | Rata-rata Level: %.2f",
-                        characterList.size(),
-                        avgLevel
-                ),
-                JLabel.CENTER
+                        "Total Karakter: %d / 20 | Rata-rata Level: %.2f",
+                        manager.getTotalCharacters(),
+                        manager.getAverageLevel()
+                )
         );
 
-        statsLabel.setFont(AppTheme.FONT_BODY);
-        statsLabel.setForeground(AppTheme.TEXT_MAIN);
-        statsLabel.setBackground(AppTheme.BG_STATUS);
-        statsLabel.setOpaque(true);
-        statsLabel.setBorder(AppTheme.PANEL_BORDER);
+        mainPanel.revalidate();
 
-        container.add(statsLabel, BorderLayout.SOUTH);
-
-        add(container, BorderLayout.CENTER);
-
-        getContentPane().setBackground(AppTheme.BG_MAIN);
+        mainPanel.repaint();
     }
 }

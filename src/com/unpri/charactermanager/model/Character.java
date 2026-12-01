@@ -32,6 +32,8 @@ public class Character {
                      int level, int hitPoints,
                      int attackPower, int defense) {
 
+        validateCharacter(name, type, level);
+
         this.name = name;
         this.type = type;
         this.level = level;
@@ -41,12 +43,46 @@ public class Character {
         this.mana = 0;
     }
 
-    // Getter dan Setter
+    // VALIDASI MODEL
+    private void validateCharacter(
+            String name, CharacterType type, int level) {
+
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Nama karakter tidak boleh kosong!"
+            );
+        }
+
+        if (type == null) {
+            throw new IllegalArgumentException(
+                    "Role karakter harus dipilih!"
+            );
+        }
+
+        if (level < 1 || level > 99) {
+            throw new IllegalArgumentException(
+                    "Level harus berada antara 1 sampai 99!"
+            );
+        }
+
+        if (type == CharacterType.MAGE && level > 60) {
+            throw new IllegalArgumentException(
+                    "Karakter MAGE tidak boleh memiliki level di atas 60!"
+            );
+        }
+    }
+
+    // GETTER DAN SETTER
     public String getName() {
         return name;
     }
 
     public void setName(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Nama karakter tidak boleh kosong!"
+            );
+        }
         this.name = name;
     }
 
@@ -55,6 +91,18 @@ public class Character {
     }
 
     public void setType(CharacterType type) {
+        if (type == null) {
+            throw new IllegalArgumentException(
+                    "Role tidak boleh kosong!"
+            );
+        }
+
+        if (type == CharacterType.MAGE && level > 60) {
+            throw new IllegalArgumentException(
+                    "Mage tidak boleh memiliki level di atas 60!"
+            );
+        }
+
         this.type = type;
     }
 
@@ -63,6 +111,18 @@ public class Character {
     }
 
     public void setLevel(int level) {
+        if (level < 1 || level > 99) {
+            throw new IllegalArgumentException(
+                    "Level harus antara 1 sampai 99!"
+            );
+        }
+
+        if (type == CharacterType.MAGE && level > 60) {
+            throw new IllegalArgumentException(
+                    "Mage tidak boleh memiliki level di atas 60!"
+            );
+        }
+
         this.level = level;
     }
 
@@ -101,18 +161,17 @@ public class Character {
     public void setMana(int mana) {
         if (mana < 0) {
             throw new IllegalArgumentException(
-                "Mana tidak boleh negatif!"
+                    "Mana tidak boleh negatif!"
             );
         }
+
         this.mana = mana;
     }
 
-    // Mengecek apakah karakter masih hidup
     public boolean isAlive() {
         return hitPoints > 0;
     }
 
-    // Menampilkan informasi karakter
     @Override
     public String toString() {
         return "Character{" +

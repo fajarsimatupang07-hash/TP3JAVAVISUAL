@@ -10,7 +10,7 @@ public class Main {
 
     public static void main(String[] args) {
 
-        // 1. MENYIAPKAN DATA KARAKTER (MODEL)
+        // MENYIAPKAN DATA MODEL
         CharacterManager manager = new CharacterManager();
 
         manager.addCharacter(
@@ -33,16 +33,10 @@ public class Main {
                 new Character("Kage", CharacterType.ASSASSIN, 20)
         );
 
-        manager.addCharacter(
-                new Character("Saitama", CharacterType.WARRIOR, 50)
-        );
-
-        // 2. MENJALANKAN GUI MENGGUNAKAN EDT
+        // MENJALANKAN GUI
         SwingUtilities.invokeLater(() -> {
 
-            MainWindow window = new MainWindow(
-                    manager.getAllCharacters()
-            );
+            MainWindow window = new MainWindow(manager);
 
             window.setVisible(true);
 
