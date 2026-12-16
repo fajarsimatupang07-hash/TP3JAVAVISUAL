@@ -17,7 +17,6 @@ public class Main {
         System.out.println(char2);
         System.out.println(char3);
         
-
         // Demo Level Up pada char1
         System.out.println("\n=== DEMO LEVEL UP (Arthas naik ke Level 3) ===");
         char1.setLevel(3);
