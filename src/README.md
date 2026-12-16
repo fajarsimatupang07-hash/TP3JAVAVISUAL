@@ -6,7 +6,7 @@ Proyek ini merupakan implementasi fondasi model class menggunakan konsep Object-
 * **Nama Lengkap:** Royson Fajar Simatupang
 * **NIM:** 253303621268
 * **Mata Kuliah:** Java Visual
-* **Link Analisis Desain (Bagian D - Google Docs):** [Lihat Dokumen Analisis Desain TP3]([https://docs.google.com/document/d/1leweaQLZz1c8v7ESfYRiu1OO7IWGt-_1s34reBReETY/edit?usp=sharing])
+*  [Lihat Dokumen Analisis Desain TP3]([https://docs.google.com/document/d/1leweaQLZz1c8v7ESfYRiu1OO7IWGt-_1s34reBReETY/edit?usp=sharing])
 
 ## Struktur Folder Project
 
