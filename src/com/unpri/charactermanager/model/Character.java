@@ -71,4 +71,5 @@ public class Character {
     public boolean isAlive() {
         return this.hitPoints > 0;
     }
+    
 }

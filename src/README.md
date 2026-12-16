@@ -10,6 +10,7 @@ Proyek ini merupakan implementasi fondasi model class menggunakan konsep Object-
 
 ## Struktur Folder Project
 
+
 ```text
 javavisual-tp03-/
 ├── CharacterManager/
