@@ -1,147 +1,121 @@
-# Character Manager — Sprint #5
-## Layout, UI Responsif & Analisis MVC
+# Character Manager — TP3 (Java Visual SIH-6406)
 
-**Mata Kuliah:** AP16 Belajar Praktik  
-**Tugas:** TP12  
-**Nama:** [Nama Lengkap]  
-**NIM:** [NIM]  
-**Kelas:** [Kelas]  
-**Program Studi:** Sistem Informasi  
-**Universitas:** Universitas Prima Indonesia (UNPRI)
+## TP12 — Character Manager v0.5
 
----
+### 1. Deskripsi Project
 
-# 1. Deskripsi Aplikasi
+Character Manager v0.5 merupakan aplikasi berbasis Java Swing yang digunakan untuk menampilkan dan mengelola data karakter. Aplikasi ini menerapkan konsep Object-Oriented Programming (OOP) serta penggunaan berbagai layout manager untuk mengatur tampilan antarmuka. Pada versi ini, aplikasi dikembangkan menggunakan BorderLayout sebagai layout utama, JScrollPane untuk daftar karakter, serta beberapa panel tambahan menggunakan GridLayout, FlowLayout, dan BoxLayout.
 
-Character Manager merupakan aplikasi berbasis Java Swing yang digunakan untuk mengelola dan menampilkan data karakter. Setiap karakter memiliki informasi berupa nama, role, level, Hit Points (HP), dan Attack Power (ATK).
+### 2. Wireframe Aplikasi
 
-Pada Sprint #5, aplikasi dikembangkan dengan memperbaiki tata letak antarmuka agar lebih rapi, responsif, dan mudah digunakan ketika ukuran jendela diperbesar maupun diperkecil.
-
-Pengembangan ini menggunakan beberapa Layout Manager, yaitu BorderLayout, GridLayout, BoxLayout, dan FlowLayout.
-
-# 2. Struktur Layout Aplikasi
-
-Aplikasi menggunakan BorderLayout sebagai layout utama dengan empat wilayah:
-
-| Wilayah | Komponen | Fungsi |
-|---|---|---|
-| NORTH | Header | Menampilkan judul aplikasi dan jumlah karakter |
-| CENTER | JScrollPane | Menampilkan daftar kartu karakter |
-| EAST | Legenda Role | Menampilkan warna berdasarkan jenis karakter |
-| SOUTH | Status Bar | Menampilkan jumlah karakter dan versi aplikasi |
-
-## Wireframe Aplikasi
-
-Berikut rancangan struktur tampilan Character Manager:
+Berikut merupakan gambaran rancangan antarmuka aplikasi Character Manager v0.5.
 
 ```text
-+------------------------------------------------------+
-|                    NORTH (HEADER)                    |
-|  Character Manager                 8 Karakter        |
-+------------------------------------------------------+
-|                              |                       |
-|          CENTER              |        EAST           |
-|                              |                       |
-|   +----------------------+   |   LEGENDA ROLE        |
-|   | Karakter 1           |   |                       |
-|   +----------------------+   |   [WARRIOR]            |
-|   | Karakter 2           |   |   [MAGE]               |
-|   +----------------------+   |   [ARCHER]             |
-|   | Karakter 3           |   |                       |
-|   +----------------------+   |                       |
-|                              |                       |
-+------------------------------------------------------+
-|                    SOUTH (STATUS)                    |
-|  Total: 8 karakter | Siap                    v0.5    |
-+------------------------------------------------------+
++--------------------------------------------------+
+|              CHARACTER MANAGER v0.5              |
++--------------------------------------------------+
+|                    NORTH                         |
+|                  Header Panel                    |
++---------------------------+----------------------+
+|                           |                      |
+|          CENTER           |        EAST          |
+|                           |                      |
+|      Character List       |   Character Legend   |
+|       (JScrollPane)       |   (BoxLayout Y_AXIS) |
+|                           |                      |
+|                           |                      |
++---------------------------+----------------------+
+|                    SOUTH                         |
+|                   Status Bar                     |
+|                     v0.5                         |
++--------------------------------------------------+
 ```
 
-## Panel Bersarang (Nested Panel)
+Wireframe tersebut menggambarkan pembagian antarmuka menggunakan BorderLayout yang terdiri dari empat wilayah utama, yaitu NORTH, CENTER, EAST, dan SOUTH.
 
-Aplikasi menggunakan konsep panel bersarang atau Nested Panel, yaitu panel yang ditempatkan di dalam panel lainnya. BorderLayout digunakan sebagai kerangka utama aplikasi, sedangkan setiap bagian memiliki panel dengan layout masing-masing. Daftar karakter menggunakan GridLayout agar kartu tersusun secara vertikal dengan jarak yang konsisten. Legenda menggunakan BoxLayout Y_AXIS agar setiap role tersusun dari atas ke bawah. Penggunaan panel bersarang membuat tampilan lebih terorganisasi dan mudah dikembangkan.
+### 3. Screenshot Aplikasi
 
-# 3. Layout Tambahan
+#### 3.1 Screenshot Tampilan Utama
 
-Pada pengembangan Sprint #5, direncanakan penambahan panel statistik menggunakan GridLayout 2×2.
+Screenshot ini memperlihatkan keseluruhan tampilan aplikasi Character Manager v0.5 setelah dijalankan.
 
-Panel statistik menampilkan empat informasi:
-1. Total karakter.
-2. Rata-rata level karakter.
-3. Jumlah role.
-4. Karakter dengan Attack Power tertinggi.
+![Screenshot Tampilan Utama](tp12-main.png)
 
-### Alasan Memilih GridLayout
+#### 3.2 Screenshot Daftar Karakter dan Legenda
 
-GridLayout dipilih karena dapat membagi panel menjadi empat bagian dengan ukuran yang sama. Dengan susunan 2 baris dan 2 kolom, informasi statistik dapat ditampilkan secara teratur dan mudah dibaca.
+Screenshot ini memperlihatkan daftar karakter yang ditempatkan di dalam JScrollPane serta legenda jenis karakter pada bagian EAST.
 
-### Layout yang Tidak Dipilih
+![Screenshot Daftar Karakter](tp12-character-list.png)
 
-FlowLayout tidak dipilih untuk panel statistik karena susunan komponennya mengikuti aliran horizontal dan dapat berpindah baris ketika ruang tidak mencukupi. Sementara itu, GridLayout memberikan susunan yang lebih konsisten untuk empat informasi statistik.
+#### 3.3 Screenshot Resize Aplikasi
 
-# 4. Pengamatan Responsive Layout
+Screenshot ini memperlihatkan perubahan tampilan aplikasi ketika ukuran jendela diperbesar dan diperkecil.
 
-Pengujian dilakukan dengan mengubah ukuran jendela aplikasi untuk melihat bagaimana komponen menyesuaikan ruang yang tersedia.
+![Screenshot Resize](tp12-resize.png)
 
-| No. | Kondisi Jendela | Prediksi | Hasil Pengamatan |
-|---|---|---|---|
-| 1 | Ukuran awal | Semua komponen terlihat rapi | [Isi setelah pengujian] |
-| 2 | Jendela diperbesar | Area daftar karakter melebar dan ruang menyesuaikan | [Isi setelah pengujian] |
-| 3 | Jendela diperkecil | Daftar karakter menggunakan scrollbar ketika diperlukan | [Isi setelah pengujian] |
+### 4. Tabel Pengamatan Resize
 
-## Screenshot Pengujian
+Pengujian resize dilakukan dengan mengubah ukuran jendela aplikasi untuk mengamati perubahan posisi dan ukuran setiap komponen.
 
-### Screenshot 1 — Ukuran Awal
+| Komponen | Prediksi | Hasil Pengamatan |
+|---|---|---|
+| Header (NORTH) | Tetap berada di bagian atas | Header tetap berada di bagian atas aplikasi dan lebarnya menyesuaikan ukuran jendela. |
+| Daftar Karakter (CENTER) | Mengikuti perubahan ukuran ruang utama | Area daftar karakter ikut melebar ketika jendela diperbesar dan menyempit ketika jendela diperkecil. |
+| Legenda (EAST) | Tetap berada di sisi kanan | Panel legenda tetap berada di sebelah kanan daftar karakter dan tersusun secara vertikal. |
+| Status Bar (SOUTH) | Tetap berada di bagian bawah | Status bar tetap berada di bagian bawah aplikasi dan menyesuaikan lebar jendela. |
+| JScrollPane | Menampilkan scroll ketika konten melebihi area | Scrollbar dapat digunakan untuk melihat daftar karakter ketika jumlah karakter melebihi area yang tersedia. |
 
-Menampilkan aplikasi dengan ukuran jendela awal setelah dijalankan.
+#### Kesimpulan Pengamatan Resize
 
-![alt text](image-3.png)
+Berdasarkan pengujian perubahan ukuran jendela, aplikasi Character Manager v0.5 dapat menyesuaikan tata letak komponennya. Panel NORTH dan SOUTH tetap berada pada posisi masing-masing, sedangkan panel CENTER menyesuaikan ruang yang tersedia. Panel EAST tetap berada di sebelah kanan dan menampilkan legenda secara vertikal. Penggunaan JScrollPane membantu pengguna melihat seluruh daftar karakter ketika jumlah data melebihi area tampilan. Dengan demikian, penggunaan layout manager membuat tampilan aplikasi lebih fleksibel ketika ukuran jendela berubah.
 
-### Screenshot 2 — Jendela Diperbesar
+### 5. Struktur Panel Bersarang
 
-Menampilkan perubahan tata letak ketika ukuran jendela diperbesar.
+Aplikasi Character Manager v0.5 menggunakan BorderLayout sebagai layout utama yang membagi tampilan menjadi beberapa wilayah, yaitu NORTH, CENTER, EAST, dan SOUTH. Pada bagian CENTER, daftar karakter ditempatkan di dalam JScrollPane agar pengguna tetap dapat melihat data ketika jumlah karakter bertambah. Bagian EAST menggunakan panel legenda dengan BoxLayout Y_AXIS sehingga informasi jenis karakter tersusun secara vertikal dan rapi. Selain itu, aplikasi menggunakan panel tambahan dengan GridLayout dan FlowLayout untuk mengatur komponen tertentu agar susunan antarmuka lebih terstruktur.
 
-![alt text](image-5.png)
+### 6. Alasan Pemilihan Layout
 
-### Screenshot 3 — Jendela Diperkecil
+Layout manager dipilih berdasarkan kebutuhan dan fungsi masing-masing komponen dalam aplikasi.
 
-Menampilkan tampilan aplikasi ketika ukuran jendela diperkecil hingga scrollbar daftar karakter terlihat.
+**a. BorderLayout**
 
-![alt text](image-4.png)
+BorderLayout digunakan sebagai layout utama karena mampu membagi tampilan menjadi beberapa wilayah, yaitu NORTH, CENTER, EAST, dan SOUTH. Dengan pembagian tersebut, komponen aplikasi dapat ditempatkan secara terstruktur.
 
-# 5. Penggunaan Layout Manager
+**b. BoxLayout Y_AXIS**
 
-### BorderLayout
+BoxLayout dengan orientasi Y_AXIS digunakan pada panel legenda agar daftar jenis karakter tersusun secara vertikal. Penggunaan strut dan glue membantu mengatur jarak antarkomponen agar tampilan lebih rapi.
 
-Digunakan sebagai layout utama JFrame untuk membagi aplikasi menjadi wilayah NORTH, SOUTH, EAST, WEST, dan CENTER.
+**c. GridLayout**
 
-### GridLayout
+GridLayout digunakan pada panel tambahan untuk menyusun komponen dalam bentuk baris dan kolom sehingga susunannya lebih teratur.
 
-Digunakan untuk menyusun kartu karakter dalam satu kolom. GridLayout juga digunakan pada panel statistik dengan susunan 2×2.
+**d. FlowLayout**
 
-### BoxLayout
+FlowLayout digunakan pada panel tambahan agar komponen dapat disusun secara berurutan sesuai ruang yang tersedia.
 
-Digunakan pada panel legenda role dengan arah vertikal menggunakan BoxLayout.Y_AXIS.
+**e. Layout yang Ditolak**
 
-### FlowLayout
+Layout absolut menggunakan `setLayout(null)` tidak digunakan karena mengharuskan pengaturan posisi dan ukuran setiap komponen secara manual. Cara tersebut kurang fleksibel ketika ukuran jendela berubah. Oleh karena itu, layout manager lebih sesuai digunakan karena dapat membantu mengatur posisi dan ukuran komponen secara otomatis.
 
-FlowLayout merupakan layout sederhana yang menyusun komponen secara berurutan. Layout ini dipertimbangkan untuk komponen yang tidak membutuhkan susunan kisi tetap.
+### 7. Link Google Docs — Bagian D
 
-# 6. Konsep MVC
+Dokumentasi analisis dan pembahasan Bagian D untuk TP12 dapat diakses melalui tautan berikut.
 
-Aplikasi Character Manager menerapkan konsep Model-View-Controller (MVC) untuk memisahkan tanggung jawab program.
+**Google Docs Bagian D:**
 
-- **Model:** Mengelola data karakter, seperti Character, CharacterType, dan CharacterManager.
-- **View:** Mengatur tampilan aplikasi, seperti MainWindow dan AppTheme.
-- **Controller:** Menghubungkan tindakan pengguna dengan proses pengelolaan data dan pembaruan tampilan.
+[[Masukkan link Google Docs TP12 di sini](https://docs.google.com/document/d/1aSLAwPE3TZgDM0YRAJNUbVUi2udqK9S4OKQcfDByAmI/edit?usp=sharing)]
 
-Pemisahan ini membuat program lebih terstruktur, mudah diperbaiki, dan dikembangkan tanpa harus mengubah seluruh bagian aplikasi.
+### 8. Identitas Mahasiswa
 
-# 7. Kesimpulan
-
-Pada Sprint #5, aplikasi Character Manager dikembangkan dengan menerapkan berbagai Layout Manager pada Java Swing. Penggunaan BorderLayout, GridLayout, dan BoxLayout membantu menghasilkan tampilan yang lebih terstruktur. JScrollPane memungkinkan daftar karakter tetap dapat diakses ketika jumlah karakter bertambah. Selain itu, konsep MVC membantu memisahkan pengelolaan data dengan tampilan aplikasi sehingga program lebih mudah dipelihara dan dikembangkan.
+- **Nama:** Royson Fajar Simatupang
+- **NIM:** 253303621268
+- **Mata Kuliah:** Pemrograman 3 (Java Visual)
+- **Kode Kelas:** SIH-6406
+- **Project:** Character Manager v0.5
+- **Tugas:** TP12
 
 ---
 
-**Character Manager v0.5**  
-Universitas Prima Indonesia (UNPRI)  
-Program Studi Sistem Informasi
+**Penutup**
+
+Melalui pengembangan Character Manager v0.5, penggunaan berbagai layout manager pada Java Swing dapat diterapkan untuk menghasilkan antarmuka yang lebih terstruktur dan fleksibel. Penggunaan BorderLayout, BoxLayout, GridLayout, FlowLayout, serta JScrollPane membantu mengatur komponen aplikasi sesuai fungsi masing-masing. Pengujian resize juga memberikan pemahaman mengenai bagaimana komponen antarmuka menyesuaikan perubahan ukuran jendela aplikasi.

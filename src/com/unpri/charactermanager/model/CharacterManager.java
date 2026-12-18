@@ -1,110 +1,121 @@
 package com.unpri.charactermanager.model;
 
 import java.util.ArrayList;
-import java.util.List;
 
 public class CharacterManager {
-    private List<Character> characterList = new ArrayList<>();
-    private static int totalCharacterCreated = 0; // Atribut static
 
-    /**
-     * Menambahkan karakter baru dengan validasi duplikasi nama.
-     */
-    public boolean addCharacter(Character c) {
-        for (Character existing : characterList) {
-            if (existing.equals(c)) {
-                System.out.println("Gagal: Karakter dengan nama '" + c.getName() + "' sudah ada!");
-                return false;
-            }
-        }
-        characterList.add(c);
-        totalCharacterCreated++;
-        return true;
+    private ArrayList<Character> characterList;
+
+    public CharacterManager() {
+        characterList = new ArrayList<>();
     }
 
-    /**
-     * Mencari karakter berdasarkan nama.
-     */
+    // BAGIAN A: Menambahkan karakter dan menolak nama duplikat
+    public void addCharacter(Character character) {
+        if (character == null) {
+            System.out.println("Karakter tidak boleh null!");
+            return;
+        }
+
+        if (findByName(character.getName()) != null) {
+            System.out.println("Gagal: nama karakter sudah ada!");
+            return;
+        }
+
+        characterList.add(character);
+
+        System.out.println("Karakter berhasil ditambahkan: "
+                + character.getName());
+    }
+
+    // BAGIAN A: Mencari karakter berdasarkan nama
     public Character findByName(String name) {
+        if (name == null) {
+            return null;
+        }
+
         for (Character c : characterList) {
-            if (c.getName().equalsIgnoreCase(name)) {
+            if (c.getName() != null
+                    && c.getName().equalsIgnoreCase(name)) {
                 return c;
             }
         }
+
         return null;
     }
 
-    /**
-     * Menghapus karakter berdasarkan nama.
-     */
-    public boolean removeCharacter(String name) {
-        Character c = findByName(name);
-        if (c != null) {
-            characterList.remove(c);
-            return true;
+    // BAGIAN A: Menghapus karakter
+    public void removeCharacter(String name) {
+        Character target = findByName(name);
+
+        if (target != null) {
+            characterList.remove(target);
+            System.out.println("Karakter berhasil dihapus: " + name);
+        } else {
+            System.out.println("Karakter tidak ditemukan: " + name);
         }
-        return false;
     }
 
+    // BAGIAN A: Menghitung jumlah karakter
     public int getTotalCharacters() {
         return characterList.size();
     }
 
-    /**
-     * Mengembalikan salinan ArrayList (Defensive Copy) untuk menjaga Enkapsulasi.
-     */
-    public List<Character> getAllCharacters() {
+    // BAGIAN A: Mengembalikan salinan ArrayList
+    public ArrayList<Character> getAllCharacters() {
         return new ArrayList<>(characterList);
     }
 
-    // --- MINI-CHALLENGE (Bagian B) ---
-
-    /**
-     * Menghitung rata-rata level seluruh karakter.
-     * Mengembalikan 0 jika list kosong untuk menghindari ArithmeticException.
-     */
+    // BAGIAN B: Menghitung rata-rata level
     public double getAverageLevel() {
         if (characterList.isEmpty()) {
             return 0.0;
         }
-        int sum = 0;
+
+        int totalLevel = 0;
+
         for (Character c : characterList) {
-            sum += c.getLevel();
+            totalLevel += c.getLevel();
         }
-        return (double) sum / characterList.size();
+
+        return (double) totalLevel / characterList.size();
     }
 
-    /**
-     * Mengembalikan daftar karakter berdasarkan tipe tertentu.
-     */
-    public List<Character> findByType(CharacterType type) {
-        List<Character> result = new ArrayList<>();
+    // BAGIAN B: Mencari karakter berdasarkan tipe
+    public ArrayList<Character> findByType(CharacterType type) {
+        ArrayList<Character> result = new ArrayList<>();
+
+        if (type == null) {
+            return result;
+        }
+
         for (Character c : characterList) {
             if (c.getType() == type) {
                 result.add(c);
             }
         }
+
         return result;
     }
 
-    // --- FITUR ANALITIK MANDIRI (Bagian C) ---
-
     /**
-     * Mencari karakter terkuat berdasarkan jumlah Attack Power tertinggi.
-     * @return Objek Character terkuat, atau null jika kosong.
+     * BAGIAN C:
+     * Mencari karakter dengan attack power tertinggi.
+     * Mengembalikan null jika daftar karakter kosong.
      */
-    public Character findStrongestCharacter() {
-        if (characterList.isEmpty()) return null;
+    public Character findStrongest() {
+        if (characterList.isEmpty()) {
+            return null;
+        }
+
         Character strongest = characterList.get(0);
+
         for (Character c : characterList) {
             if (c.getAttackPower() > strongest.getAttackPower()) {
                 strongest = c;
             }
         }
-        return strongest;
-    }
 
-    public static int getTotalCharacterCreated() {
-        return totalCharacterCreated;
+        return strongest;
     }
 }

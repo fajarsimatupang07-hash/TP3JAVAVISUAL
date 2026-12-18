@@ -1,9 +1,7 @@
-
 package com.unpri.charactermanager.view;
 
 import java.awt.Color;
 import java.awt.Font;
-
 import javax.swing.BorderFactory;
 import javax.swing.border.Border;
 
@@ -11,18 +9,12 @@ import com.unpri.charactermanager.model.CharacterType;
 
 public final class AppTheme {
 
-    // PALET WARNA
+    // Palet warna
     public static final Color BG_MAIN =
-            Color.decode("#12121f");
-
-    public static final Color BG_STATUS =
-            Color.decode("#1e1e2f");
+            Color.decode("#13131f");
 
     public static final Color TEXT_MAIN =
-            Color.WHITE;
-
-    public static final Color TEXT_MUTED =
-            Color.decode("#b2bec3");
+            Color.decode("#dfe6e9");
 
     public static final Color TEXT_LIGHT =
             Color.WHITE;
@@ -30,7 +22,15 @@ public final class AppTheme {
     public static final Color GOLD =
             Color.decode("#fdcb6e");
 
-    // FONT
+    // AP16: warna untuk bar status dan teks sekunder
+    public static final Color BG_STATUS =
+            Color.decode("#0d0d1a");
+
+    public static final Color TEXT_MUTED =
+            Color.decode("#9d9dbf");
+
+
+    // Font
     public static final Font FONT_TITLE =
             new Font("SansSerif", Font.BOLD, 22);
 
@@ -40,17 +40,21 @@ public final class AppTheme {
     public static final Font FONT_MONO =
             new Font("Monospaced", Font.PLAIN, 13);
 
-    // BORDER
+
+    // Border
     public static final Border CARD_BORDER =
             BorderFactory.createEmptyBorder(8, 12, 8, 12);
+
 
     private AppTheme() {
     }
 
-    // WARNA BERDASARKAN ROLE
+
+    // Warna berdasarkan tipe karakter
     public static Color colorFor(CharacterType type) {
 
         switch (type) {
+
             case WARRIOR:
                 return Color.decode("#d63031");
 
@@ -65,10 +69,12 @@ public final class AppTheme {
         }
     }
 
-    // DESKRIPSI ROLE
+
+    // Deskripsi berdasarkan tipe karakter
     public static String describe(CharacterType type) {
 
         switch (type) {
+
             case WARRIOR:
                 return "Warrior: jarak dekat, HP tinggi";
 

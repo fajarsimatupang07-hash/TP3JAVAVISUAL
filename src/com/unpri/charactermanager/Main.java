@@ -9,22 +9,23 @@ import javax.swing.SwingUtilities;
 
 public class Main {
     public static void main(String[] args) {
+        // 1. Siapkan DATA (Model)
         CharacterManager manager = new CharacterManager();
+        
+        // 8 karakter uji untuk memastikan scrollbar berfungsi
+        manager.addCharacter(new Character("Arjuna",    CharacterType.WARRIOR, 5));
+        manager.addCharacter(new Character("Merlin",    CharacterType.MAGE,    3));
+        manager.addCharacter(new Character("Athena",    CharacterType.ARCHER,  4));
+        manager.addCharacter(new Character("Gatotkaca", CharacterType.WARRIOR, 7));
+        manager.addCharacter(new Character("Morgana",   CharacterType.MAGE,    1));
+        manager.addCharacter(new Character("Artemis",   CharacterType.ARCHER,  6));
+        manager.addCharacter(new Character("Bima",      CharacterType.WARRIOR, 8));
+        manager.addCharacter(new Character("Circe",     CharacterType.MAGE,    2));
 
-        // Menambahkan minimal 6 karakter dengan variasi role dan level
-        manager.addCharacter(new Character("Arthas", CharacterType.WARRIOR, 6, 150, 30, 40));
-        manager.addCharacter(new Character("Jaina", CharacterType.MAGE, 5, 110, 25, 120));
-        manager.addCharacter(new Character("Thrall", CharacterType.WARRIOR, 1, 90, 15, 30)); // Level 1 (uji setEnabled)
-        manager.addCharacter(new Character("Sylvanas", CharacterType.ARCHER, 5, 130, 35, 70));
-        manager.addCharacter(new Character("Illidan", CharacterType.ASSASSIN, 6, 160, 45, 90));
-        manager.addCharacter(new Character("Uther", CharacterType.WARRIOR, 1, 100, 18, 20)); // Level 1 kedua
-
-        SwingUtilities.invokeLater(new Runnable() {
-            @Override
-            public void run() {
-                MainWindow window = new MainWindow(manager);
-                window.setVisible(true);
-            }
+        // 2. Jalankan GUI di dalam Event Dispatch Thread (EDT)
+        SwingUtilities.invokeLater(() -> {
+            MainWindow window = new MainWindow(manager.getAllCharacters());
+            window.setVisible(true);
         });
     }
 }

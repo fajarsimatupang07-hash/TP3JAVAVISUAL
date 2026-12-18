@@ -4,5 +4,5 @@ public enum CharacterType {
     WARRIOR,
     MAGE,
     ARCHER,
-    ASSASSIN
+    ASSASSIN   // <-- Pastikan baris ini ada di dalam CharacterType.java
 }
