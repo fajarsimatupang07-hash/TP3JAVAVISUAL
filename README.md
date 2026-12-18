@@ -10,8 +10,7 @@ Berikut merupakan screenshot hasil pengujian program Character Manager melalui t
 
 **Hasil pengujian `Main.java`:**
 
-![Screenshot Output Terminal](docs/screenshot-output.png)
-
+![Screenshot Output Terminal](screenshot-output.png)
 Screenshot menampilkan hasil pengujian pembuatan karakter, perubahan mana, dan pemanggilan method `isAlive()`.
 
 ## Struktur Folder Project
